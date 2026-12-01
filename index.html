@@ -197,7 +197,7 @@ kbd { font: inherit; font-weight: 600; color: var(--ink); background: var(--surf
   .btn:active, .play:active, .summary:active { transform: none; }
 }
 </style>
-<link rel="stylesheet" href="study.css?v=10">
+<link rel="stylesheet" href="study.css?v=12">
 
 <div class="wrap">
   <header class="top">
@@ -489,6 +489,7 @@ function todayCards() {
 function record(c, right) {
   const p = loadProgress(), k = cardKey(c), r = p[k] || { box: -1 };
   r.box = right ? Math.min(r.box + 1, GAPS.length - 1) : 0;
+  if (right) r.right = true;
   r.due = today() + (right ? GAPS[r.box] : 1);
   p[k] = r;
   saveProgress(p);
@@ -721,7 +722,7 @@ window.addEventListener("DOMContentLoaded", () => {
   if (resumed) renderCard(); else start();
 });
 </script>
-<script src="lessons.js?v=10"></script>
-<script src="study.js?v=10"></script>
+<script src="lessons.js?v=12"></script>
+<script src="study.js?v=12"></script>
 
 </body></html>

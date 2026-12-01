@@ -80,3 +80,38 @@ details.group > summary:focus-visible { outline: 2px solid var(--accent); outlin
 .tmark .btn[aria-pressed="true"] { opacity: 1; }
 .testscore { font-weight: 700; margin: 10px 0 0; }
 [data-testcards] { margin-top: 10px; }
+
+/* Families: styled like a family record book */
+.famhero { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; margin-bottom: 12px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-text); }
+.famhero b { font-size: 1.1rem; }
+.famhero span { font-size: .9rem; }
+.famgrid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.famcard { font: inherit; color: var(--ink); text-align: left; cursor: pointer; display: flex; gap: 14px; align-items: center; width: 100%; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.famseal { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 10px; background: var(--seal); color: #fff; font-family: var(--font-hanzi); font-size: 1.6rem; box-shadow: inset 0 0 0 3px rgba(255,255,255,.25); }
+.famtext { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.famtext small { color: var(--muted); font-size: .82rem; }
+.fambar { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin: 4px 0 1px; }
+.fambar i { display: block; height: 100%; background: var(--accent); }
+.ancestor { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 18px 14px 16px; margin: 4px 0 0; border-radius: 16px; background: var(--surface); border: 2px solid var(--seal); }
+.anclabel { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--seal); }
+.famroot { font-family: var(--font-hanzi); font-size: 3.4rem; line-height: 1.1; color: var(--seal); }
+.ancestor b { color: var(--accent-text); }
+.ancestor > span:not(.anclabel):not(.famroot) { color: var(--muted); }
+.ancestor .play { margin-top: 8px; }
+.famcount { text-align: center; color: var(--muted); font-size: .88rem; margin: 10px 0 0; }
+/* Descendant chart: a trunk down the left with a branch to each relative */
+.desc { list-style: none; margin: 0 0 0 26px; padding: 10px 0 0; border-left: 2px solid var(--seal); }
+.desc li { position: relative; padding: 6px 0 6px 18px; }
+.desc li::before { content: ""; position: absolute; left: 0; top: 50%; width: 14px; border-top: 2px solid var(--seal); }
+.desc li:last-child { background: linear-gradient(var(--bg), var(--bg)) no-repeat -2px 50% / 2px 100%; }
+.desc button { font: inherit; color: var(--ink); text-align: left; cursor: pointer; width: 100%; display: flex; flex-direction: column; padding: 10px 12px; min-height: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.desc .hidden button { border-style: dashed; background: transparent; }
+.desc .hidden .zh { color: var(--muted); letter-spacing: .1em; }
+.desc .root, .say .root { color: var(--seal); }
+.desc .note { color: var(--muted); font-size: .88rem; }
+.kin { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.kin > span { color: var(--muted); font-size: .88rem; }
+.kin div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.kin button, .relatives button { font: inherit; font-weight: 600; color: var(--accent-text); background: var(--accent-soft); border: 0; border-radius: 999px; min-height: 36px; padding: 4px 12px; cursor: pointer; }
+.famgo { width: 100%; margin-top: 14px; }
+.relatives { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin-top: 10px; font-size: .85rem; color: var(--muted); }
