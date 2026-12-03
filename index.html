@@ -198,6 +198,7 @@ kbd { font: inherit; font-weight: 600; color: var(--ink); background: var(--surf
 }
 </style>
 <link rel="stylesheet" href="study.css?v=12">
+<link rel="stylesheet" href="game.css?v=1">
 
 <div class="wrap">
   <header class="top">
@@ -214,6 +215,7 @@ kbd { font: inherit; font-weight: 600; color: var(--ink); background: var(--surf
     <button type="button" data-tab="cards" aria-selected="true">Cards</button>
     <button type="button" data-tab="study" aria-selected="false">Study</button>
     <button type="button" data-tab="ref" aria-selected="false">Reference</button>
+    <button type="button" data-tab="play" aria-selected="false">Play</button>
   </nav>
 
   <div class="view" id="view-cards">
@@ -233,6 +235,7 @@ kbd { font: inherit; font-weight: 600; color: var(--ink); background: var(--surf
   </div>
   <div class="view notes" id="view-study" hidden></div>
   <div class="view notes" id="view-ref" hidden></div>
+  <div class="view" id="view-play" hidden></div>
 </div>
 
 <dialog class="settings" id="settings" aria-labelledby="settitle">
@@ -723,6 +726,8 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <script src="lessons.js?v=13"></script>
-<script src="study.js?v=12"></script>
+<script src="study.js?v=13"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module" src="game.js?v=1"></script>
 
 </body></html>

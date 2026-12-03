@@ -116,7 +116,7 @@ function markTest(btn){
 }
 
 /* Tabs */
-const TABS = ["cards", "study", "ref"];
+const TABS = ["cards", "study", "ref", "play"];
 function setTab(t){
   if (state.tab !== t) stopAudio();
   state.tab = t;
