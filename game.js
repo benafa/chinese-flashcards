@@ -21,14 +21,25 @@ const PER_STAGE = 8;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let THREE = null;
-const G = { mode: "read", src: "today", best: 0 };
+// Where the question and answers sit on screen. Try them from the Play tab, or with ?layout=pinned in the address.
+const LAYOUTS = {
+  top:    { label: "All at the top", sub: "Question and answers together at the top, lanterns come in right under them", lookY: 1.9 },
+  signs:  { label: "Read the lanterns", sub: "Answers only on the lanterns", lookY: 0.6 },
+  pinned: { label: "Answers pinned", sub: "Answers stay still at the bottom, question at the top", lookY: -1.4 },
+  bottom: { label: "All at the bottom", sub: "Question and answers together under the boat", lookY: -5 },
+  clean:  { label: "Clean river", sub: "All at the bottom, and the lanterns have no writing", lookY: -5 }
+};
+const G = { mode: "read", src: "today", layout: "top", best: 0 };
 try {
   const s = JSON.parse(localStorage.getItem("lanternSettings"));
   if (s && GMODES[s.mode]) G.mode = s.mode;
   if (s && s.src) G.src = s.src;
+  if (s && LAYOUTS[s.layout]) G.layout = s.layout;
+  const q = new URLSearchParams(location.search).get("layout");
+  if (LAYOUTS[q]) G.layout = q;
   G.best = Number(localStorage.getItem("lanternBest")) || 0;
 } catch (e) {}
-const saveG = () => { try { localStorage.setItem("lanternSettings", JSON.stringify({ mode: G.mode, src: G.src })); } catch (e) {} };
+const saveG = () => { try { localStorage.setItem("lanternSettings", JSON.stringify({ mode: G.mode, src: G.src, layout: G.layout })); } catch (e) {} };
 
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -145,9 +156,16 @@ function renderLauncher() {
         ${units.map(n => `<option value="${n}"${String(G.src) === String(n) ? " selected" : ""}>Unit ${n} · ${esc(UNITS[n] || "")}</option>`).join("")}
       </select>
     </div>
+    <div class="group">
+      <span class="label">Screen layout</span>
+      <div class="lr-modes lr-layouts" role="group" aria-label="Screen layout">
+        ${Object.entries(LAYOUTS).map(([k, m]) => `<button type="button" class="lr-mode" data-layout="${k}" aria-pressed="${G.layout === k}"><b>${m.label}</b><span>${m.sub}</span></button>`).join("")}
+      </div>
+    </div>
     <button type="button" class="btn wide lr-start" id="lr-start">Start</button>
     <p class="keys lr-keys"><kbd>←</kbd> <kbd>→</kbd> steer · <kbd>↑</kbd> bring the lantern to you faster · <kbd>Space</kbd> freeze to think (5 a run) · <kbd>H</kbd> hear again · <kbd>Esc</kbd> pause. On a phone: tap the sides to steer, swipe up to speed up, tap the freeze button to think.</p>`;
   v.querySelectorAll("[data-gmode]").forEach(b => b.onclick = () => { G.mode = b.dataset.gmode; saveG(); renderLauncher(); });
+  v.querySelectorAll("[data-layout]").forEach(b => b.onclick = () => { G.layout = b.dataset.layout; saveG(); renderLauncher(); });
   v.querySelector("#lr-src").onchange = e => { G.src = e.target.value; saveG(); };
   v.querySelector("#lr-start").onclick = () => startRun(buildDeck(G.src));
 }
@@ -175,6 +193,7 @@ function buildUI() {
       <div class="lr-banner"></div>
       <div class="lr-toast"></div>
       <div class="lr-hint"></div>
+      <div class="lr-dock"><div class="lr-answers"></div></div>
     </div>
     <div class="lr-panel" hidden></div>`;
   document.body.append(root);
@@ -183,7 +202,7 @@ function buildUI() {
     count: root.querySelector(".lr-count"), score: root.querySelector(".lr-score b"), combo: root.querySelector(".lr-combo"),
     prompt: root.querySelector(".lr-prompt"), banner: root.querySelector(".lr-banner"), toast: root.querySelector(".lr-toast"),
     hint: root.querySelector(".lr-hint"), flash: root.querySelector(".lr-flash"), panel: root.querySelector(".lr-panel"),
-    mute: root.querySelector(".lr-mute"), pause: root.querySelector(".lr-pause"), think: root.querySelector(".lr-think")
+    mute: root.querySelector(".lr-mute"), pause: root.querySelector(".lr-pause"), think: root.querySelector(".lr-think"), dock: root.querySelector(".lr-dock"), answers: root.querySelector(".lr-answers"), top: root.querySelector(".lr-top")
   };
   ui.pause.onclick = () => pause();
   ui.think.onclick = () => think();
@@ -517,6 +536,7 @@ async function startRun(deck) {
   ui.hint.textContent = narrow() ? "Tap the sides to steer · swipe up to speed up" : "← → steer · ↑ speed up · Space freeze to think";
   paintMute(); paintHUD();
   ui.prompt.innerHTML = ""; ui.prompt.className = "lr-prompt";
+  applyLayout();
   S.boat.position.set(0, 0, 0);
   applyPalette(0);
   after(reduceMotion ? 0.2 : 0.9, spawnGate);
@@ -580,7 +600,7 @@ function update(dt) {
   const c = S.camera, k = R.intro > 0 ? (R.intro -= dt, Math.max(0, R.intro) / 1.4) : 0, e = k * k;
   c.position.set(R.x * 0.35 + e * 6, R.cam.y + e * 9, R.cam.z + e * 6);
   if (R.shake > 0) { R.shake -= dt; const s = R.shake * 0.9; c.position.x += rand(-s, s); c.position.y += rand(-s, s) * 0.6; }
-  c.lookAt(R.x * 0.5, 0.6, -18);
+  c.lookAt(R.x * 0.5, LAYOUTS[R.layout || "signs"].lookY, -18);
   const fov = R.fov + (R.boost - 1) * 3;
   if (Math.abs(c.fov - fov) > 0.01) { c.fov = fov; c.updateProjectionMatrix(); }
 }
@@ -615,9 +635,10 @@ function spawnGate() {
     const glowM = new THREE.SpriteMaterial({ map: S.glowTex, color: 0xff7a35, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.9 });
     const glow = new THREE.Sprite(glowM); glow.scale.set(4.2, 4.2, 1);
     body.add(ball, capT, capB, tas, glow); body.position.y = 3.35;
-    const tex = signTexture(zh ? c[0] : c[2], zh);
+    const tex = R.layout === "clean" ? null : signTexture(zh ? c[0] : c[2], zh);
     const signMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false });
     const sign = new THREE.Mesh(S.geo.sign, signMat); sign.position.set(0, 1.25, 0.25); sign.rotation.x = -0.12;
+    sign.visible = !!tex;
     const raft = new THREE.Mesh(S.geo.raft, S.mats.pad); raft.position.y = 0.08;
     root.add(raft, sign, body);
     group.add(root);
@@ -628,6 +649,7 @@ function spawnGate() {
   R.gate = { group, lanterns, card, correct, z: SPAWN_Z, resolved: false };
   R.card = card; R.reveal = false;
   renderPrompt();
+  renderAnswers();
   if (R.mode !== "say") after(0.25, () => { if (R.card === card && R.playing) playCard(card); });
 }
 
@@ -639,6 +661,7 @@ function resolve(gt) {
   const rushed = R.rushing;
   R.rushing = false;
   R.reveal = true; renderPrompt(right);
+  renderAnswers(gt.correct);
   if (right) {
     R.right++; R.combo++; R.bestCombo = Math.max(R.bestCombo, R.combo);
     const mult = R.combo >= 10 ? 3 : R.combo >= 5 ? 2 : 1;
@@ -743,7 +766,7 @@ function updateFx(dt) {
 }
 function disposeGate(gt) {
   S.scene.remove(gt.group);
-  gt.lanterns.forEach(l => { l.tex.dispose(); l.signMat.dispose(); if (!l.gone) { l.mat.dispose(); l.glowM.dispose(); } });
+  gt.lanterns.forEach(l => { if (l.tex) l.tex.dispose(); l.signMat.dispose(); if (!l.gone) { l.mat.dispose(); l.glowM.dispose(); } });
 }
 function clearGates() {
   if (!S) return;
@@ -778,6 +801,35 @@ function unfreeze() {
 function steer(d) {
   if (!R.playing || R.paused) return;
   R.lane = Math.max(0, Math.min(2, R.lane + d));
+  paintLane();
+}
+
+/* Answer labels that stay still at the bottom: left, middle and right, like the lanes */
+function applyLayout() {
+  R.layout = G.layout;
+  ui.root.dataset.layout = R.layout;
+  const docked = R.layout === "bottom" || R.layout === "clean" || R.layout === "top";
+  if (R.layout === "top") ui.top.after(ui.dock); else ui.hint.after(ui.dock);
+  if (docked) ui.dock.prepend(ui.prompt); else ui.top.after(ui.prompt);
+  ui.answers.innerHTML = "";
+  resize();
+}
+function renderAnswers(correct) {
+  if (R.layout === "signs" || !R.gate && correct == null) return;
+  const zh = GMODES[R.mode].answer === "zh";
+  if (correct == null) {
+    ui.answers.innerHTML = R.gate.lanterns.map(l => `<div class="lr-ans${zh ? " zh" : ""}">${esc(zh ? l.card[0] : l.card[2])}</div>`).join("");
+    paintLane();
+    return;
+  }
+  [...ui.answers.children].forEach((b, i) => {
+    b.classList.remove("on");
+    b.classList.add(i === correct ? "right" : i === R.lane ? "wrong" : "fade");
+  });
+}
+function paintLane() {
+  if (R.reveal) return;
+  [...ui.answers.children].forEach((b, i) => b.classList.toggle("on", i === R.lane));
 }
 function hearAgain() { if (R.playing && !R.paused && R.card && (R.mode !== "say" || R.reveal)) { if (state.muted) { setMuted(false); paintMute(); renderPrompt(); } playCard(R.card); } }
 

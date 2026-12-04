@@ -101,3 +101,26 @@ html.lr-open, html.lr-open body { overflow: hidden; }
   .lr-flash.on { animation: none; }
   .lr-bar i, .lr-hint { transition: none; }
 }
+
+/* Layouts: answers pinned at the bottom, one over each lane */
+.lr-layouts { grid-template-columns: 1fr 1fr; }
+.lr-dock { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 8px; }
+.lr-game[data-layout="signs"] .lr-dock { display: none; }
+.lr-dock .lr-prompt { margin-top: 0; padding: 6px 18px 8px; }
+.lr-dock .lr-prompt .lr-q { display: none; }
+.lr-answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(94vw, 760px); }
+.lr-ans { min-height: 58px; display: grid; place-items: center; padding: 4px 8px; overflow: hidden;
+  border-radius: 14px; background: #fff4de; color: #1d1410; border: 3px solid #b0392d; font-weight: 650; font-size: clamp(0.82rem, 2.6vw, 1.05rem);
+  line-height: 1.15; text-align: center; opacity: .8; box-shadow: 0 6px 18px rgba(0,0,0,.3); transition: transform .12s ease, opacity .12s ease, box-shadow .12s ease; }
+.lr-ans.zh { font-family: var(--font-hanzi); font-weight: 700; font-size: clamp(1.2rem, 4.4vw, 1.7rem); }
+.lr-ans.on { opacity: 1; transform: translateY(-5px); box-shadow: 0 0 0 3px #ffd27a, 0 0 24px rgba(255,190,90,.7); }
+.lr-ans.right { opacity: 1; background: #ffe7a6; border-color: #e8a020; box-shadow: 0 0 0 3px #ffd27a, 0 0 24px rgba(255,190,90,.8); }
+.lr-ans.wrong { opacity: 1; background: #5a2a26; color: #ffd9d2; border-color: #ff8a7a; }
+.lr-ans.fade { opacity: .3; }
+@media (prefers-reduced-motion: reduce) { .lr-ans { transition: none; } }
+.lr-game[data-layout="bottom"] .lr-hint, .lr-game[data-layout="clean"] .lr-hint { position: absolute; top: max(64px, calc(env(safe-area-inset-top) + 56px)); margin: 0; }
+.lr-dock .lr-zh { font-size: clamp(1.9rem, 7vw, 2.5rem); }
+.lr-game[data-layout="bottom"] .lr-dock, .lr-game[data-layout="clean"] .lr-dock { margin-top: auto; }
+.lr-game[data-layout="top"] .lr-dock { margin-top: 10px; gap: 6px; }
+.lr-game[data-layout="top"] .lr-ans { min-height: 50px; }
+.lr-count { white-space: nowrap; }
