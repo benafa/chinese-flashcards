@@ -1,0 +1,9 @@
+/* Topics tab: five tabs share the bar, and topic rows lead with pinyin */
+.tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tabs button { font-size: 0.8rem; padding-inline: 2px; }
+.pyfirst .pybig { color: var(--accent-text); font-size: 1.1rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.pyfirst .zhsmall { font-family: var(--font-hanzi); font-size: 1rem; color: var(--ink); line-height: 1.35; }
+.pyfirst .note { color: var(--muted); font-size: .9rem; }
+.pyfirst .pat { color: var(--muted); font-size: .8rem; font-style: italic; }
+.famintro { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
+.famgo { width: 100%; margin-top: 14px; }
