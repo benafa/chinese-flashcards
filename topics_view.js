@@ -35,9 +35,9 @@ function renderTopics() {
     <div class="tilebar"><div class="seg" role="group" aria-label="Show as">${TILE_MODES.map(([k, l]) =>
       `<button type="button" data-tilemode="${k}" aria-pressed="${tileMode === k}">${l}</button>`).join("")}</div>
       <p class="hint">${tileMode === "list" ? "Tap any tile to hear it." : "Say it, then tap the card to check."}</p></div>
-    <section class="sec"><h3>Phrases</h3><div class="tiles wide">${t.patterns.map((p, i) => tileHTML(p, `data-phrase="${i}"`)).join("")}</div></section>
     ${t.groups.map(g => `<section class="sec"><h3>${esc(g.name)}</h3><div class="tiles">${g.words.map(z => cardsByZh().get(z)).filter(Boolean).map(c =>
       tileHTML({ py: c[1], zh: c[0], en: c[2] }, `data-topicword="${esc(c[0])}"`)).join("")}</div></section>`).join("")}
+    <section class="sec"><h3>Phrases</h3><div class="tiles wide">${t.patterns.map((p, i) => tileHTML(p, `data-phrase="${i}"`)).join("")}</div></section>
     <section class="sec"><h3>Tips</h3>${t.tips.map(h => `<p>${inline(h)}</p>`).join("")}</section>
     <section class="sec"><h3>Quiz</h3><p class="hint testhow">Say each one in Chinese, then check.</p><div class="rows testrows">${t.quiz.map(q =>
       `<div class="rowitem"><button class="reveal" type="button" aria-expanded="false"><span>${esc(q.q)}</span><em>Show</em></button><div hidden><button class="tile open quizans" type="button" data-quiz="${esc(q.a)}" data-quizzh="${esc(q.zh)}"><span class="front"><span class="pybig">${esc(q.py)}</span><span class="zhsmall">${esc(q.zh)}</span></span></button><div class="tmark"><button class="btn again" type="button" data-mark="0" data-zh="${esc(q.zh)}">Again</button><button class="btn got" type="button" data-mark="1" data-zh="${esc(q.zh)}">Got it</button></div></div></div>`).join("")}</div>
