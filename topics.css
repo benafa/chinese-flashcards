@@ -7,3 +7,21 @@
 .pyfirst .pat { color: var(--muted); font-size: .8rem; font-style: italic; }
 .famintro { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
 .famgo { width: 100%; margin-top: 14px; }
+
+/* Tiles: phrases and words in columns; as flashcards only the front shows until tapped */
+.tilebar { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 8px 0 6px; margin: 4px 0 6px; }
+.tilebar .seg { width: 100%; }
+.tilebar .seg button { font-size: .8rem; padding: 4px 6px; min-height: 40px; }
+.tilebar .hint { margin: 6px 0 0; font-size: .85rem; color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.tiles.wide { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.tile { font: inherit; color: var(--ink); text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; min-height: 64px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.tile .front, .tile .back { display: flex; flex-direction: column; gap: 1px; }
+.tile .back { display: none; border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 6px; }
+.tile.open .back { display: flex; }
+.tile:not(.open) { border-style: dashed; }
+.tile.on { border-color: var(--accent); }
+.tile .pybig { color: var(--accent-text); font-size: 1.05rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.tile .zhsmall { font-family: var(--font-hanzi); font-size: .95rem; line-height: 1.3; }
+.tile .note { color: var(--muted); font-size: .88rem; line-height: 1.3; }
+.quizans { width: 100%; margin-top: 4px; }
