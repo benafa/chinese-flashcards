@@ -64,8 +64,10 @@ $("view-topics").addEventListener("click", e => {
   }
   const t = TP[topicOpen];
   if (el.hasAttribute("data-topicpractise")) { start(topicWords(t)); setTab("cards"); return; }
-  // A flashcard tile turns over on tap; every tile also plays its sound
-  if (el.classList.contains("tile")) el.classList.add("open");
+  // A flashcard tile turns over on tap and back again on the next tap; it plays its sound as it opens
+  if (el.classList.contains("tile") && tileMode !== "list" && !el.classList.contains("quizans")) {
+    if (el.classList.toggle("open") === false) return;
+  }
   if (state.muted) return nudgeMute();
   if (el.dataset.phrase !== undefined) { const p = t.patterns[Number(el.dataset.phrase)]; return playClip(p.a, p.zh, el); }
   if (el.dataset.quiz) return playClip(el.dataset.quiz, el.dataset.quizzh, el);
