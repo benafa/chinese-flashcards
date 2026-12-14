@@ -106,7 +106,8 @@ function markTest(btn){
   const box = btn.closest(".tmark");
   box.dataset.done = right ? "1" : "0";
   box.querySelectorAll("button").forEach(b => { b.disabled = true; b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-  if (card) record(card, right);
+  // Quiz lines that aren't sentence cards are still recorded, as phrases
+  record(card || Object.assign([btn.dataset.zh], { kind: "p" }), right);
   const rows = btn.closest(".testrows"), marks = [...rows.querySelectorAll(".tmark")], done = marks.filter(m => m.dataset.done);
   if (done.length === marks.length) {
     const score = rows.nextElementSibling;

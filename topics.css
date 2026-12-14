@@ -25,3 +25,24 @@
 .tile .zhsmall { font-family: var(--font-hanzi); font-size: .95rem; line-height: 1.3; }
 .tile .note { color: var(--muted); font-size: .88rem; line-height: 1.3; }
 .quizans { width: 100%; margin-top: 4px; }
+
+/* What you know: a coloured edge and dot on each tile, a summary per topic, and a bar on the topic list */
+.tile { position: relative; }
+.tile .dot { position: absolute; top: 8px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: transparent; }
+.tile.st-right { border-left: 4px solid var(--accent); }
+.tile.st-right .dot { background: var(--accent); }
+.tile.st-missed { border-left: 4px solid var(--seal); }
+.tile.st-missed .dot { background: var(--seal); }
+.tilemarks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.tm { font: inherit; font-size: .85rem; font-weight: 700; min-height: 40px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; }
+.tm.miss { background: var(--seal-soft); color: var(--seal); border-color: var(--seal); }
+.tm.got { background: var(--accent); color: var(--accent-ink); }
+.known { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 10px 0 6px; }
+.kn { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
+.kn b { font-size: 1.25rem; line-height: 1.1; color: var(--ink); }
+.kn.right b { color: var(--accent-text); }
+.kn.miss b { color: var(--seal); }
+.minibar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--line); margin-top: 6px; }
+.minibar .r { background: var(--accent); }
+.minibar .m { background: var(--seal); }
+.minibar .n { background: var(--line); }

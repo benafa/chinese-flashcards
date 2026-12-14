@@ -199,7 +199,7 @@ kbd { font: inherit; font-weight: 600; color: var(--ink); background: var(--surf
 </style>
 <link rel="stylesheet" href="study.css?v=12">
 <link rel="stylesheet" href="game.css?v=3">
-<link rel="stylesheet" href="topics.css?v=3">
+<link rel="stylesheet" href="topics.css?v=5">
 
 <div class="wrap">
   <header class="top">
@@ -496,6 +496,10 @@ function record(c, right) {
   const p = loadProgress(), k = cardKey(c), r = p[k] || { box: -1 };
   r.box = right ? Math.min(r.box + 1, GAPS.length - 1) : 0;
   if (right) r.right = true;
+  // The latest answer and running totals, so every page can show what you know and what you missed
+  r.last = right ? 1 : 0;
+  r.tries = (r.tries || 0) + 1;
+  r.misses = (r.misses || 0) + (right ? 0 : 1);
   r.due = today() + (right ? GAPS[r.box] : 1);
   p[k] = r;
   saveProgress(p);
@@ -729,9 +733,9 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <script src="lessons.js?v=16"></script>
-<script src="study.js?v=14"></script>
+<script src="study.js?v=15"></script>
 <script src="topics.js?v=2"></script>
-<script src="topics_view.js?v=4"></script>
+<script src="topics_view.js?v=6"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <script type="module" src="game.js?v=3"></script>
 
